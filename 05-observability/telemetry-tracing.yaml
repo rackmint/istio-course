@@ -1,0 +1,11 @@
+# Mesh-wide: use the jaeger provider and sample every request (100% is for the lab; use far less in production).
+apiVersion: telemetry.istio.io/v1
+kind: Telemetry
+metadata:
+  name: mesh-default
+  namespace: istio-system
+spec:
+  tracing:
+    - providers:
+        - name: jaeger
+      randomSamplingPercentage: 100

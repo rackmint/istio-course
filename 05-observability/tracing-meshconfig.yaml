@@ -1,0 +1,15 @@
+# Traces need to be SENT somewhere: register the sample Jaeger collector as an extension provider.
+# This is input to `istioctl install -f` (an IstioOperator-format file: istioctl still reads it; it is NOT the removed
+# in-cluster Operator). `profile: demo` keeps the install identical to guide 02; without it istioctl would fall back to `default`.
+# Helm installs: use tracing-helm-values.yaml instead.
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+spec:
+  profile: demo
+  meshConfig:
+    enableTracing: true
+    extensionProviders:
+      - name: jaeger
+        opentelemetry:
+          port: 4317
+          service: jaeger-collector.istio-system.svc.cluster.local

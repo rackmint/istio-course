@@ -1,0 +1,22 @@
+# One workload for the manual injection demo: istioctl kube-inject -f apps/standalone.yaml | kubectl apply -n mixed -f -
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: standalone
+  labels:
+    app: standalone
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: standalone
+  template:
+    metadata:
+      labels:
+        app: standalone
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.25
+          ports:
+            - containerPort: 80

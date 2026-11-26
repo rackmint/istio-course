@@ -1,0 +1,60 @@
+# The fix for apps/no-app-label.yaml: the same workload with an `app` label on the Deployment, Pods, and Service.
+apiVersion: v1
+kind: Service
+metadata:
+  name: orphan
+  labels:
+    app: orphan
+spec:
+  selector:
+    app: orphan
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orphan
+  labels:
+    app: orphan
+    version: v1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orphan
+  template:
+    metadata:
+      labels:
+        app: orphan
+        version: v1
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.25
+          ports:
+            - containerPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orphan-caller
+  labels:
+    app: orphan-caller
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orphan-caller
+  template:
+    metadata:
+      labels:
+        app: orphan-caller
+        version: v1
+    spec:
+      containers:
+        - name: curl
+          image: curlimages/curl
+          command: ["sh", "-c", "while true; do curl -s -o /dev/null http://orphan/; sleep 1; done"]

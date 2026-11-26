@@ -1,0 +1,14 @@
+# Schema-valid, but semantically broken: the route points at a destination host that doesn't exist (typo "web-typo").
+# `istioctl validate` accepts it; `istioctl analyze` catches it. Safe to apply: its host "storefront" matches no real service.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: bad-host
+  namespace: demo
+spec:
+  hosts:
+    - storefront
+  http:
+    - route:
+        - destination:
+            host: web-typo

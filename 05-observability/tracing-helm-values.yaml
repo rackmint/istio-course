@@ -1,0 +1,8 @@
+# The same meshConfig for a Helm install:  helm upgrade istiod istio/istiod -n istio-system -f helm/istiod-values.yaml -f 05-observability/tracing-helm-values.yaml
+meshConfig:
+  enableTracing: true
+  extensionProviders:
+    - name: jaeger
+      opentelemetry:
+        port: 4317
+        service: jaeger-collector.istio-system.svc.cluster.local

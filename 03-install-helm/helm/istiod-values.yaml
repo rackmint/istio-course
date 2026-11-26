@@ -1,0 +1,11 @@
+# Customization for the istiod chart. This is what the removed IstioOperator resource used to carry:
+# the same settings, now plain Helm values. Discover the full set with: helm show values istio/istiod
+# and confirm key names against Istio's Helm installation docs for the version you run.
+pilot:
+  resources:
+    requests:
+      cpu: 200m
+      memory: 256Mi
+
+meshConfig:
+  accessLogFile: /dev/stdout     # sidecars log every request to stdout: easy to see the mesh at work

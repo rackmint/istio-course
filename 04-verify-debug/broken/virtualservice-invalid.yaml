@@ -1,0 +1,16 @@
+# Schema-INVALID: bad field values. `istioctl validate -f` rejects it BEFORE you apply it. Do not apply.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: invalid
+  namespace: demo
+spec:
+  hosts:
+    - web
+  http:
+    - timeout: banana
+      retries:
+        attempts: -1
+      route:
+        - destination:
+            host: web

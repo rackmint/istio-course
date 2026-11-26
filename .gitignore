@@ -1,0 +1,7 @@
+.DS_Store
+*.bak
+*.swp
+.idea/
+.vscode/
+# downloaded Istio release (istioctl + samples): scripts/install-istioctl.sh
+.istio/

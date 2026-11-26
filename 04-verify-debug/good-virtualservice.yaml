@@ -1,0 +1,16 @@
+# A valid VirtualService for comparison: a 3-second timeout and two retries for calls to web.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: web
+  namespace: demo
+spec:
+  hosts:
+    - web
+  http:
+    - timeout: 3s
+      retries:
+        attempts: 2
+      route:
+        - destination:
+            host: web

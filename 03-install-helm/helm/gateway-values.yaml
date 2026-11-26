@@ -1,0 +1,7 @@
+# Customization for the (optional) ingress gateway chart. See: helm show values istio/gateway
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+service:
+  type: ClusterIP        # kind has no cloud load balancer; use port-forward (see README). On a cloud cluster use LoadBalancer.
