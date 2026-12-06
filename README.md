@@ -1,4 +1,4 @@
-# Istio Course: Example Repository
+# Istio Course:
 
 Hands-on examples for the **Istio** course at **https://rackmint.com/learn/istio/**.
 
@@ -29,7 +29,7 @@ use this repo to follow along.
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-org>/istio-course.git
+git clone https://github.com/rackmint/istio-course.git
 cd istio-course
 
 ./scripts/create-cluster.sh                 # kind cluster "istio-istioctl"
